@@ -10,7 +10,7 @@ Authors@R: c(
 Description: Multi-data type subtyping, which is data type agnostic and accepts missing data. Subtyping is performed using intermediary assessments created with autoencoders and similarity calculations.
 Depends: R (>= 3.2.3)
 Imports: ConsensusClusterPlus, cluster (>= 1.14.4), keras, tensorflow, philentropy
-Suggests: knitr, rmarkdown
+Suggests: knitr, rmarkdown, testthat
 Remotes:
 	bioc::ConsensusClusterPlus
 VignetteBuilder: knitr

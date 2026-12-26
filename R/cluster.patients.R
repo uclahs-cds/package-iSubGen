@@ -18,30 +18,6 @@ cluster.patients <- function(
 	on.exit(setwd(func.start.dir));
 
 	if (nrow(data.matrix) > 1) {
-		# Defining function for when there is missing data here because
-		# using variables from this function (ex. num.patients, distance.metric)
-		# that are not passed to the function and don't have control of changing
-		# function call within ConsensusCluster to pass more arguments to
-		# dianaWithMissingPatients. Creating the function here means the variables
-		# be updated before being used.
-		dianaWithMissingPatients <- function(dist, k) {
-			num.patients <- nrow(as.matrix(dist));
-			assignment <- rep(NA, num.patients);
-			missing.patient <- apply(is.na(as.matrix(dist)), 1, sum) == (num.patients - 1);
-			missing.idx <- (num.patients - 1);
-			while (any(is.na(as.matrix(dist)[!missing.patient, !missing.patient]))) {
-				missing.patient <- apply(is.na(as.matrix(dist)), 1, sum) >= missing.idx;
-				missing.idx <- missing.idx - 1;
-				}
-			if (sum(!missing.patient) >= 2) {
-				clusters <- diana(as.dist(as.matrix(dist)[!missing.patient, !missing.patient]), metric = distance.metric);
-				if (sum(!missing.patient) >= k) {
-					assignment[!missing.patient] <- cutree(clusters, k);
-					}
-				}
-			return(assignment);
-			}
-
 		# run ConsensusCluster Plus and have it output the analysis plots to a pdf
 		cluster.result <- ConsensusClusterPlus(
 			d = t(data.matrix),
